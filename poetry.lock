@@ -8038,4 +8038,4 @@ ztf = ["ampel-ztf", "ztfquery"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12, <4"
-content-hash = "1dd9a2631516ffe61a7eec8c9607c8b24a9cbc96a85a65d02dda2440b4e19c53"
+content-hash = "e11620f25a4d7daea1ff3c15cfc57a381fe73089488861bdfb3f11f7ec63874d"
