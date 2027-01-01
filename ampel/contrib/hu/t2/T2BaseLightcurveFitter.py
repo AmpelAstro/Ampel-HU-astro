@@ -10,7 +10,7 @@
 from collections.abc import Sequence
 
 # The following three only used if correcting for MW dust
-import extinction
+import extinction  # type: ignore[import-not-found]
 import numpy as np
 import sncosmo
 from astropy.table import Table
