@@ -38,7 +38,7 @@ if packaging.version.parse(scipy.__version__) < packaging.version.parse("1.11"):
         "ignore", category=FutureWarning, module="parsnip.light_curve", lineno=31
     )
 
-import extinction  # type: ignore[import-not-found]
+import extinction
 import lcdata
 import parsnip
 import sncosmo
