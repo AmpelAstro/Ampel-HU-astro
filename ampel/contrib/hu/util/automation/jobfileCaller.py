@@ -57,6 +57,7 @@ def executeJobfile(job_call, execute_directory, should_retry=True, max_retries=5
                     process.stdout.close()
                 break
 
+            assert process.stdout is not None
             rlist = select([process.stdout], [], [], timeout)[0]
 
             for f in rlist:

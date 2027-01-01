@@ -92,7 +92,6 @@ class SlackSummaryPublisher(AbsT3Unit):
             )
             # Move channel info at end
             df = df.reindex(
-                copy=False,
                 columns=[c for c in df.columns if c not in channels] + list(channels),
             )
 
@@ -149,7 +148,6 @@ class SlackSummaryPublisher(AbsT3Unit):
                 )
                 # Move channel info at end
                 photometry_df = photometry_df.reindex(
-                    copy=False,
                     columns=[c for c in df.columns if c not in channels]
                     + list(channels),
                 )
