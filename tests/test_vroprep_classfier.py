@@ -6,6 +6,7 @@ import requests
 import yaml
 from syrupy.matchers import path_type
 
+from ampel.catalogmatch.t2.T2CatalogMatch import T2CatalogMatch
 from ampel.cli.JobCommand import JobCommand
 from ampel.model.job.JobModel import JobModel
 
@@ -76,12 +77,44 @@ def alertprocessor_config(model_paths):
 
 
 def test_vroprep_classifier(
-    mock_context, alertprocessor_config, ampel_logger, snapshot
+    mock_context, alertprocessor_config, ampel_logger, snapshot, monkeypatch
 ):
     cmd = JobCommand()
     job = JobModel(**alertprocessor_config)
 
-    # XXX HACK: manually set new DNS name for catalogmatch service
+    # Stub catalog matching so the classifier test does not require the live service.
+    def cone_search_nearest(self, ra, dec, catalogs):
+        responses = {
+            "GAIADR2": {
+                "body": {
+                    "RA": ra,
+                    "Dec": dec,
+                    "Mag_G": 15,
+                    "PMRA": 10,
+                    "ErrPMRA": 1,
+                    "PMDec": 0,
+                    "ErrPMDec": 1,
+                    "Plx": 0,
+                    "ErrPlx": 1,
+                    "ExcessNoise": 0,
+                    "ExcessNoiseSig": 0,
+                },
+                "dist_arcsec": 0.5,
+            },
+            "NEDz": {
+                "body": {"ObjType": "G", "Velocity": 106_440, "z": 0.355},
+                "dist_arcsec": 0.5,
+            },
+        }
+        return [responses.get(catalog["name"]) for catalog in catalogs]
+
+    def cone_search_all(self, ra, dec, catalogs):
+        return [[] for _ in catalogs]
+
+    monkeypatch.setattr(T2CatalogMatch, "cone_search_nearest", cone_search_nearest)
+    monkeypatch.setattr(T2CatalogMatch, "cone_search_all", cone_search_all)
+
+    # Required resource config; the catalog-match methods are mocked above.
     dict.__setitem__(
         mock_context.config._config["resource"],
         "ampel-catalogmatch/url",
